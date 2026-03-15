@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Attendance</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .attendance-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .attendance-list li {
+            margin-bottom: 10px;
+        }
+        .attendance-date {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .attendance-record {
+            margin-left: 20px;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>View Attendance</h1>
+        <ul class="attendance-list">
+            {% for attendance_entry in attendance_data %}
+            <li>
+                <div class="attendance-date">Date: {{ attendance_entry.date }}</div>
+                <ul class="attendance-record">
+                    {% for record in attendance_entry.data %}
+                    <li>{{ record[0] }} - {{ record[1] }}</li>
+                    {% endfor %}
+                </ul>
+            </li>
+            {% endfor %}
+        </ul>
+        <a href="{{ url_for('index') }}">Back to Home</a>
+    </div>
+</body>
+</html>
